@@ -235,6 +235,14 @@ async function loginUser() {
   button.textContent = "PLEASE WAIT...";
 
   try {
+    let current = null;
+    try { current = await account.get(); }
+    catch (error) { if (error?.code !== 401 && error?.type !== "user_unauthenticated") throw error; }
+    if (current && current.email.toLowerCase() === email.toLowerCase()) {
+      window.location.href = "./dashboard.html";
+      return;
+    }
+    if (current) await account.deleteSession({sessionId:"current"});
     await account.createEmailPasswordSession(email, password);
     window.location.href = "./dashboard.html";
   } catch (error) {
@@ -264,15 +272,11 @@ async function registerUser() {
   button.textContent = "CREATING ACCOUNT...";
 
   try {
-    await account.create(
-      Appwrite.ID.unique(),
-      email,
-      password,
-      name
-    );
+    try { await account.get(); await account.deleteSession({sessionId:"current"}); }
+    catch (error) { if (error?.code !== 401 && error?.type !== "user_unauthenticated") throw error; }
 
+    await account.create(Appwrite.ID.unique(), email, password, name);
     await account.createEmailPasswordSession(email, password);
-
     window.location.href = "./dashboard.html";
 
   } catch (error) {
