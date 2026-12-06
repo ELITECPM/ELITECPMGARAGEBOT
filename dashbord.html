@@ -3,36 +3,217 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITE CPM | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ELITECPMGARAGEbot | User Dashboard</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial;padding:20px}
-header{color:#ff263f;text-align:center;padding:20px 0}
-h1{font-size:25px}
-p{color:#aaa;text-align:center}
-h2{font-size:18px;color:#ff5267;margin-top:30px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#171114;border:1px solid #661526;border-radius:12px;padding:18px 10px;text-align:center}
-.item span{display:block;color:#ff4058;font-weight:bold;margin-bottom:8px}
-a{color:#ff5267}
-.back{display:block;text-align:center;margin:25px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+  border-bottom: 1px solid #54111f;
+}
+
+.logo {
+  color: #ff263f;
+  font-size: 27px;
+  font-weight: 900;
+  text-shadow: 0 0 15px #ff263f80;
+}
+
+.subtitle {
+  color: #999;
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.welcome {
+  margin-top: 25px;
+  background: #151014;
+  border: 1px solid #701526;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 0 20px #ff263f15;
+}
+
+.welcome h2 {
+  color: #ff4058;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #aaa;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.section-title {
+  color: #ff4058;
+  font-size: 17px;
+  margin: 30px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.item {
+  background: #151114;
+  border: 1px solid #54111f;
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+  transition: .2s;
+}
+
+.item:hover {
+  border-color: #ff263f;
+  box-shadow: 0 0 15px #ff263f35;
+}
+
+.item .number {
+  display: block;
+  color: #ff263f;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.item h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.item p {
+  color: #888;
+  font-size: 11px;
+}
+
+.notice {
+  margin-top: 25px;
+  background: #190c10;
+  border: 1px solid #681526;
+  padding: 17px;
+  border-radius: 12px;
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice strong {
+  color: #ff4058;
+}
+
+.back {
+  display: block;
+  margin: 28px auto;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background: #c91835;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 11px;
+  padding: 20px;
+}
+
+@media(max-width:480px) {
+  body { padding: 12px; }
+  .grid { gap: 9px; }
+  .item { padding: 17px 7px; }
+  .logo { font-size: 23px; }
+}
 </style>
 </head>
+
 <body>
+<div class="container">
+
 <header>
-<h1>ELITE CPM GARAGE</h1>
-<p>USER DASHBOARD</p>
+  <div class="logo">ELITE CPM GARAGE</div>
+  <div class="subtitle">USER DASHBOARD</div>
 </header>
-<h2>ACCOUNT TOOLS</h2>
+
+<section class="welcome">
+  <h2>WELCOME TO ELITE</h2>
+  <p>
+    Welcome to ELITECPMGARAGEbot.
+    Your CPM tools dashboard is ready for secure account
+    integration.
+  </p>
+</section>
+
+<h2 class="section-title">ACCOUNT TOOLS</h2>
+
 <div class="grid">
-<div class="item"><span>01</span>Account Information</div>
-<div class="item"><span>02</span>Session Status</div>
-<div class="item"><span>03</span>Access Keys</div>
-<div class="item"><span>04</span>Activity History</div>
+
+  <div class="item">
+    <span class="number">01</span>
+    <h3>Account Information</h3>
+    <p>Account details</p>
+  </div>
+
+  <div class="item">
+    <span class="number">02</span>
+    <h3>Session Status</h3>
+    <p>Connection information</p>
+  </div>
+
+  <div class="item">
+    <span class="number">03</span>
+    <h3>Access Keys</h3>
+    <p>Access and expiry status</p>
+  </div>
+
+  <div class="item">
+    <span class="number">04</span>
+    <h3>Activity History</h3>
+    <p>Recent account activity</p>
+  </div>
+
 </div>
-<h2>COMING SOON</h2>
-<p>Authorized CPM account-management tools will appear here when the secure backend is ready.</p>
-<a class="back" href="index.html">← Back to Home</a>
+
+<div class="notice">
+  <strong>NOTICE</strong><br>
+  Account-management features will become available
+  after secure backend integration. Never share your
+  game password or access credentials with anyone.
+</div>
+
+<a class="back" href="index.html">← BACK TO HOME</a>
+
+<footer>
+  © 2026 ELITE CPM GARAGE. All Rights Reserved.
+</footer>
+
+</div>
 </body>
 </html>
