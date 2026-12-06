@@ -13,7 +13,7 @@ class handler(BaseHTTPRequestHandler):
             client.set_project(os.environ["APPWRITE_PROJECT_ID"])
             client.set_key(os.environ["APPWRITE_API_KEY"])
 
-            db = TablesDB(client).get(
+            TablesDB(client).get(
                 database_id="6b1528d900133b7c47f4"
             )
 
@@ -25,10 +25,11 @@ class handler(BaseHTTPRequestHandler):
             }
             self.send_response(200)
 
-        except Exception:
+        except Exception as e:
             response = {
                 "status": "error",
-                "message": "Appwrite connection failed"
+                "error_type": type(e).__name__,
+                "message": str(e)[:300]
             }
             self.send_response(500)
 
