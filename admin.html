@@ -1,21 +1,204 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Admin Test</title>
-<style>
+
+
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1">
+\<meta name="theme-color" content="#080808">
+\<title>ELITE CPM | Owner Admin Panel\</title>
+
+\<style>
+\* { box-sizing: border-box; }
+
 body {
-  background: #080808;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 50px;
+&#x20; margin: 0;
+&#x20; padding: 20px;
+&#x20; min-height: 100vh;
+&#x20; background: #080808;
+&#x20; color: white;
+&#x20; font-family: Arial, sans-serif;
 }
-h1 { color: #ff263f; }
-</style>
-</head>
-<body>
-<h1>ELITE CPM GARAGE</h1>
-<h2>ADMIN PAGE WORKING</h2>
-<p>HTML is loading successfully.</p>
-</body>
-</html>
+
+.container {
+&#x20; max-width: 900px;
+&#x20; margin: auto;
+}
+
+header {
+&#x20; text-align: center;
+&#x20; padding: 25px 10px;
+&#x20; border-bottom: 1px solid #54111f;
+}
+
+h1 {
+&#x20; color: #ff263f;
+&#x20; font-size: 27px;
+&#x20; text-shadow: 0 0 15px #ff263f70;
+}
+
+.subtitle {
+&#x20; color: #aaa;
+&#x20; margin-top: 10px;
+&#x20; letter-spacing: 3px;
+&#x20; font-size: 12px;
+}
+
+.card {
+&#x20; background: #171114;
+&#x20; border: 1px solid #701526;
+&#x20; border-radius: 12px;
+&#x20; padding: 20px;
+&#x20; margin: 15px 0;
+&#x20; box-shadow: 0 0 15px #ff263f10;
+}
+
+.card h3 { color: #ff4058; }
+
+.card p {
+&#x20; color: #aaa;
+&#x20; font-size: 14px;
+&#x20; line-height: 1.6;
+}
+
+input {
+&#x20; display: block;
+&#x20; width: 100%;
+&#x20; padding: 14px;
+&#x20; margin: 12px 0;
+&#x20; background: #080808;
+&#x20; color: white;
+&#x20; border: 1px solid #54111f;
+&#x20; border-radius: 8px;
+}
+
+button {
+&#x20; width: 100%;
+&#x20; padding: 14px;
+&#x20; margin-top: 12px;
+&#x20; background: #c91835;
+&#x20; color: white;
+&#x20; border: none;
+&#x20; border-radius: 8px;
+&#x20; font-weight: bold;
+&#x20; cursor: pointer;
+}
+
+button\:hover { background: #ff263f; }
+
+button\:disabled {
+&#x20; opacity: .6;
+&#x20; cursor: wait;
+}
+
+.hidden { display: none !important; }
+
+.message {
+&#x20; color: #ff5267;
+&#x20; font-size: 13px;
+&#x20; margin-top: 15px;
+&#x20; overflow-wrap: anywhere;
+}
+
+.back {
+&#x20; text-align: center;
+&#x20; margin: 25px;
+}
+
+.back a {
+&#x20; color: #ff5267;
+&#x20; text-decoration: none;
+}
+
+footer {
+&#x20; text-align: center;
+&#x20; color: #555;
+&#x20; font-size: 11px;
+&#x20; padding: 20px;
+}
+\</style>
+
+\</head>
+
+\<body>
+\<div class="container">
+
+\<header>
+&#x20; \<h1>ELITE CPM GARAGE\</h1>
+&#x20; \<div class="subtitle">OWNER ADMIN PANEL\</div>
+\</header>
+
+\<section id="adminLogin" class="card">
+&#x20; \<h3>OWNER AUTHENTICATION\</h3>
+&#x20; \<p>Sign in using your separate Owner account.\</p>
+
+\<input id="adminEmail" type="email"
+&#x20;placeholder="Owner email" autocomplete="username">
+
+\<input id="adminPassword" type="password"
+&#x20;placeholder="Password" autocomplete="current-password">
+
+\<button id="loginButton" type="button">ADMIN LOGIN\</button>
+
+&#x20; \<div id="loginMessage" class="message">
+&#x20;   Loading authentication...
+&#x20; \</div>
+\</section>
+
+\<section id="adminDashboard" class="hidden">
+
+&#x20; \<div class="card">
+&#x20;   \<h3>OWNER DASHBOARD\</h3>
+&#x20;   \<p>Welcome, \<span id="ownerName">Owner\</span>\</p>
+&#x20;   \<p class="message">Owner authorization verified.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>Dashboard Statistics\</h3>
+&#x20;   \<p>Users: \<span>Not loaded\</span>\</p>
+&#x20;   \<p>Active Keys: \<span>Not loaded\</span>\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>User Management\</h3>
+&#x20;   \<p>Manage registered website users.\</p>
+&#x20;   \<p>Backend integration pending.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>Access Keys\</h3>
+&#x20;   \<p>Create and manage website access keys.\</p>
+&#x20;   \<p>Backend integration pending.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>Broadcast News\</h3>
+&#x20;   \<p>Prepare announcements for registered users.\</p>
+&#x20;   \<p>Backend integration pending.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>Activity Logs\</h3>
+&#x20;   \<p>Review administrative actions.\</p>
+&#x20;   \<p>Backend integration pending.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="card">
+&#x20;   \<h3>System Status\</h3>
+&#x20;   \<p id="systemStatus" class="message">Owner verified.\</p>
+&#x20; \</div>
+
+\<button id="logoutButton" type="button">ADMIN LOGOUT\</button>
+
+\</section>
+
+\<div class="back">   \<a href="./index.html">← Back to Home\</a> \</div>
+
+\<footer>   © 2026 ELITE CPM GARAGE. All Rights Reserved. \</footer>
+
+\</div>
+
+\<script> (function () {   const login = document.getElementById("adminLogin");   const dashboard = document.getElementById("adminDashboard");   const message = document.getElementById("loginMessage");   const loginButton = document.getElementById("loginButton");    let account = null;    function showLogin(text) {     login.classList.remove("hidden");     dashboard.classList.add("hidden");     message.textContent = text;   }    function showDashboard(data) {     login.classList.add("hidden");     dashboard.classList.remove("hidden");      document.getElementById("ownerName").textContent =       data.name || "Owner";      document.getElementById("systemStatus").textContent =       "Connected — Owner authorization verified.";   }    async function verifyOwner() {     try {       if (!account) {         throw new Error("Appwrite is not loaded. Refresh the page.");       }        await account.get();        const jwtResult = await account.createJWT();        const response = await fetch("/api/admin_check", {         method: "POST",         headers: {           "Authorization": "Bearer " + jwtResult.jwt,           "Content-Type": "application/json"         },         body: JSON.stringify({})       });        const data = await response.json();        if (!response.ok || data.success !== true ||           data.role !== "owner") {         throw new Error(data.message || "Owner access denied.");       }        showDashboard(data);       return true;      } catch (error) {       showLogin(error.message || "Owner verification failed.");       return false;     }   }    async function adminLogin() {     const email = document.getElementById("adminEmail").value.trim();     const password = document.getElementById("adminPassword").value;      if (!email || !password) {       showLogin("Enter your email and password.");       return;     }      if (!account) {       showLogin("Appwrite is not loaded. Refresh the page.");       return;     }      loginButton.disabled = true;     loginButton.textContent = "PLEASE WAIT...";      try {       await account.createEmailPasswordSession(email, password);       showLogin("Login successful. Checking Owner permissions...");       await verifyOwner();      } catch (error) {       showLogin(error.message || "Login failed.");     } finally {       loginButton.disabled = false;       loginButton.textContent = "ADMIN LOGIN";     }   }    async function adminLogout() {     try {       if (account) {         await account.deleteSession("current");       }       window\.location.replace("./index.html");     } catch (error) {       document.getElementById("systemStatus").textContent =         error.message || "Logout failed.";     }   }    loginButton.addEventListener("click", adminLogin);   document.getElementById("logoutButton")     .addEventListener("click", adminLogout);    showLogin("Loading Appwrite...");    const script = document.createElement("script");   script.src = "[https://cdn.jsdelivr.net/npm/appwrite@17.0.0](https://cdn.jsdelivr.net/npm/appwrite@17.0.0)";    script.onload = function () {     try {       const client = new Appwrite.Client();        client         .setEndpoint("[https://sgp.cloud.appwrite.io/v1](https://sgp.cloud.appwrite.io/v1)")         .setProject("6b152895000fbcce59aa");        account = new Appwrite.Account(client);        verifyOwner();     } catch (error) {       showLogin("Appwrite error: " + error.message);     }   };    script.onerror = function () {     showLogin("Appwrite SDK could not load. Check your internet.");   };    document.head.appendChild(script); })(); \</script>
+
+\</body> \</html>
