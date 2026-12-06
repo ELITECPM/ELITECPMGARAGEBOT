@@ -1,367 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>ELITE CPM | Owner Admin Panel</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808">
+<title>ELITE CPM | Owner Admin</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.container { max-width: 900px; margin: auto; }
-
-header {
-  text-align: center;
-  padding: 25px 10px;
-  border-bottom: 1px solid #54111f;
-}
-
-h1 {
-  color: #ff263f;
-  font-size: 27px;
-  text-shadow: 0 0 15px #ff263f70;
-}
-
-.subtitle {
-  color: #aaa;
-  margin-top: 10px;
-  letter-spacing: 3px;
-  font-size: 12px;
-}
-
-.card {
-  background: #171114;
-  border: 1px solid #701526;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 15px 0;
-  box-shadow: 0 0 15px #ff263f10;
-}
-
-.card h3 { color: #ff4058; }
-
-.card p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  background: #080808;
-  color: white;
-  border: 1px solid #54111f;
-  border-radius: 8px;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  background: #c91835;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { background: #ff263f; }
-button:disabled { opacity: .6; cursor: wait; }
-
-.hidden { display: none !important; }
-
-.message {
-  color: #ff5267;
-  font-size: 13px;
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-}
-
-.back { text-align: center; margin: 25px; }
-
-.back a {
-  color: #ff5267;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  color: #555;
-  font-size: 11px;
-  padding: 20px;
-}
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<header>
-  <h1>ELITE CPM GARAGE</h1>
-  <div class="subtitle">OWNER ADMIN PANEL</div>
-</header>
-
-<section id="adminLogin" class="card">
-  <h3>OWNER AUTHENTICATION</h3>
-  <p>Sign in using your separate Owner account.</p>
-
-  <form id="loginForm">
-    <input id="adminEmail" type="email"
-      placeholder="Owner email" autocomplete="username" required>
-
-    <input id="adminPassword" type="password"
-      placeholder="Password" autocomplete="current-password" required>
-
-    <button id="loginButton" type="submit">ADMIN LOGIN</button>
-  </form>
-
-  <div id="loginMessage" class="message">Loading authentication...</div>
-</section>
-
-<section id="adminDashboard" class="hidden">
-
-  <div class="card">
-    <h3>OWNER DASHBOARD</h3>
-    <p>Welcome, <span id="ownerName">Owner</span></p>
-    <p class="message">Owner authorization verified.</p>
-  </div>
-
-  <div class="card">
-    <h3>Dashboard Statistics</h3>
-    <p>Users: Not loaded</p>
-    <p>Active Keys: Not loaded</p>
-  </div>
-
-  <div class="card">
-    <h3>User Management</h3>
-    <p>Manage registered website users.</p>
-    <p>Backend integration pending.</p>
-  </div>
-
-  <div class="card">
-    <h3>Access Keys</h3>
-    <p>Create and manage website access keys.</p>
-    <p>Backend integration pending.</p>
-  </div>
-
-  <div class="card">
-    <h3>Broadcast News</h3>
-    <p>Prepare announcements for registered users.</p>
-    <p>Backend integration pending.</p>
-  </div>
-
-  <div class="card">
-    <h3>Activity Logs</h3>
-    <p>Review administrative actions.</p>
-    <p>Backend integration pending.</p>
-  </div>
-
-  <div class="card">
-    <h3>System Status</h3>
-    <p id="systemStatus" class="message">Owner verified.</p>
-  </div>
-
-  <button id="logoutButton" type="button">ADMIN LOGOUT</button>
-</section>
-
-<div class="back">
-  <a href="./index.html">Back to Home</a>
-</div>
-
-<footer>
-  © 2026 ELITE CPM GARAGE. All Rights Reserved.
-</footer>
-
-</div>
-
+:root{color-scheme:dark;--bg:#080808;--panel:#151014;--line:#54111f;--red:#ff263f;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif;padding:18px}
+.wrap{max-width:1100px;margin:auto}header{padding:20px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:var(--red);font-size:25px;text-shadow:0 0 14px #ff263f66}small,.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}
+h2{font-size:18px;color:#ff5267;margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#0c0c0c;border:1px solid var(--line);border-radius:10px;padding:14px}.stat b{display:block;color:var(--red);font-size:25px;margin-bottom:5px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#080808;color:#fff;border:1px solid var(--line);border-radius:8px;font:inherit}textarea{min-height:90px;resize:vertical}
+button,.btn{background:#c91835;color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:var(--red)}button:disabled{opacity:.5;cursor:wait}.secondary{background:#20161a;border:1px solid #7c1d30}.danger{background:#6f1425}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:#1a1215;border:1px solid var(--line)}.nav button.active{background:#c91835}
+.section{display:none}.section.active{display:block}.msg{margin:10px 0;color:#ff7182;overflow-wrap:anywhere}.good{color:#7ee0a2}
+table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px;border-bottom:1px solid #39202a;font-size:13px;vertical-align:top}th{color:#ff7182} .tablewrap{overflow:auto}.pill{padding:4px 8px;border:1px solid var(--line);border-radius:20px;font-size:11px}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){body{padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+</style></head><body><main class="wrap">
+<header><div><h1>ELITE CPM GARAGE</h1><small>OWNER CONTROL CENTER</small></div><div class="actions"><a class="btn secondary" href="./dashboard.html">User Dashboard</a><button id="logout" class="secondary">LOG OUT</button></div></header>
+<section id="login" class="card"><h2>OWNER SIGN IN</h2><p class="muted">Use the account already assigned the Owner role.</p>
+<form id="loginForm"><input id="email" type="email" placeholder="Owner email" autocomplete="username" required><input id="password" type="password" placeholder="Password" autocomplete="current-password" required><button id="loginBtn">SIGN IN</button></form><div id="loginMsg" class="msg"></div></section>
+<section id="panel" class="hidden">
+<div class="card"><h2>Welcome, <span id="ownerName">Owner</span></h2><div id="status" class="good">Owner access verified.</div><div class="stats" style="margin-top:15px">
+<div class="stat"><b id="sUsers">0</b><small>Registered profiles</small></div><div class="stat"><b id="sActive">0</b><small>Active profiles</small></div><div class="stat"><b id="sKeys">0</b><small>Access keys</small></div><div class="stat"><b id="sKeysActive">0</b><small>Active keys</small></div></div></div>
+<nav class="nav"><button class="active" data-tab="users">USERS</button><button data-tab="keys">ACCESS KEYS</button><button data-tab="news">ANNOUNCEMENTS</button><button data-tab="logs">ACTIVITY LOGS</button></nav>
+<section class="section active" id="users"><div class="card"><h2>User Management</h2><p class="muted">Suspend or restore regular website accounts. Owner account is protected.</p><div class="tablewrap"><table><thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></section>
+<section class="section" id="keys"><div class="card"><h2>Create Access Key</h2><form id="keyForm"><div class="grid2"><select id="keyType"><option value="7_days">7 days</option><option value="1_day">1 day</option><option value="30_days">30 days</option><option value="lifetime">Lifetime</option></select><input id="assigned" placeholder="Assign to user ID (optional)"></div><button id="createKey">GENERATE KEY</button></form><div id="newKey" class="msg"></div></div><div class="card"><h2>All Access Keys</h2><div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Assigned</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead><tbody id="keysBody"></tbody></table></div></div></section>
+<section class="section" id="news"><div class="card"><h2>Publish Announcement</h2><form id="newsForm"><input id="newsTitle" maxlength="150" placeholder="Announcement title" required><textarea id="newsMessage" maxlength="2000" placeholder="Write your message..." required></textarea><button id="publishNews">PUBLISH TO USERS</button></form><div id="newsMsg" class="msg"></div></div><div class="card"><h2>Published Announcements</h2><div class="tablewrap"><table><thead><tr><th>Title</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="newsBody"></tbody></table></div></div></section>
+<section class="section" id="logs"><div class="card"><h2>Recent Activity</h2><div class="tablewrap"><table><thead><tr><th>Action</th><th>Performed by</th><th>Details</th><th>Time</th></tr></thead><tbody id="logsBody"></tbody></table></div></div></section>
+<div id="actionMsg" class="msg" role="status"></div></section>
+<p class="muted" style="text-align:center">© 2026 ELITE CPM GARAGE</p></main>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script><script src="./appwrite.js"></script>
 <script>
-(function () {
-  const login = document.getElementById("adminLogin");
-  const dashboard = document.getElementById("adminDashboard");
-  const message = document.getElementById("loginMessage");
-  const loginButton = document.getElementById("loginButton");
-  const loginForm = document.getElementById("loginForm");
-
-  let account = null;
-  let checking = false;
-
-  function showLogin(text) {
-    login.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-    message.textContent = text;
-  }
-
-  function showDashboard(data) {
-    login.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-
-    document.getElementById("ownerName").textContent =
-      data.name || "Owner";
-
-    document.getElementById("systemStatus").textContent =
-      "Connected — Owner authorization verified.";
-  }
-
-  async function verifyOwner() {
-    if (checking) return;
-    checking = true;
-
-    try {
-      if (!account) throw new Error("Appwrite is not loaded.");
-
-      await account.get();
-
-      const jwtResult = await account.createJWT();
-
-      const response = await fetch("/api/admin_check", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + jwtResult.jwt,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({})
-      });
-
-      const data = await response.json();
-
-      if (!response.ok ||
-          data.success !== true ||
-          data.role !== "owner") {
-        throw new Error(data.message || "Owner access denied.");
-      }
-
-      showDashboard(data);
-
-    } catch (error) {
-      showLogin(error.message || "Owner verification failed.");
-    } finally {
-      checking = false;
-    }
-  }
-
-  async function adminLogin(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-
-    if (!email || !password) {
-      showLogin("Enter your email and password.");
-      return;
-    }
-
-    if (!account) {
-      showLogin("Appwrite is not loaded. Refresh the page.");
-      return;
-    }
-
-    loginButton.disabled = true;
-    loginButton.textContent = "PLEASE WAIT...";
-
-    try {
-      // Check whether a session is already active.
-      try {
-        await account.get();
-
-        // Reuse an existing session if it belongs to this email.
-        const currentUser = await account.get();
-
-        if (currentUser.email.toLowerCase() === email.toLowerCase()) {
-          showLogin("Existing session found. Checking Owner permissions...");
-          await verifyOwner();
-          return;
-        }
-
-        // Different account: clear the existing session first.
-        await account.deleteSession("current");
-
-      } catch (sessionError) {
-        // No active session. Continue with login.
-      }
-
-      await account.createEmailPasswordSession(email, password);
-
-      showLogin("Login successful. Checking Owner permissions...");
-      await verifyOwner();
-
-    } catch (error) {
-      showLogin(error.message || "Login failed.");
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "ADMIN LOGIN";
-    }
-  }
-
-  async function adminLogout() {
-    try {
-      if (account) {
-        await account.deleteSession("current");
-      }
-
-      window.location.replace("./index.html");
-
-    } catch (error) {
-      document.getElementById("systemStatus").textContent =
-        error.message || "Logout failed.";
-    }
-  }
-
-  loginForm.addEventListener("submit", adminLogin);
-
-  document.getElementById("logoutButton")
-    .addEventListener("click", adminLogout);
-
-  async function initializeAppwrite() {
-    showLogin("Loading Appwrite...");
-
-    try {
-      const client = new Appwrite.Client();
-
-      client
-        .setEndpoint("https://sgp.cloud.appwrite.io/v1")
-        .setProject("6b152895000fbcce59aa");
-
-      account = new Appwrite.Account(client);
-
-      // Automatically check an existing session.
-      try {
-        await account.get();
-        await verifyOwner();
-      } catch (error) {
-        showLogin("Please sign in with your Owner account.");
-      }
-
-    } catch (error) {
-      showLogin("Appwrite error: " + error.message);
-    }
-  }
-
-  const script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net/npm/appwrite@17.0.0";
-
-  script.onload = initializeAppwrite;
-
-  script.onerror = function () {
-    showLogin("Appwrite SDK could not load. Check your internet.");
-  };
-
-  document.head.appendChild(script);
-})();
-</script>
-
-</body>
-</html>
+const $=id=>document.getElementById(id);let busy=false,accountReady=false;
+function msg(id,t,ok=false){$(id).textContent=t;$(id).className="msg "+(ok?"good":"")}
+async function token(){const j=await account.createJWT();return j.jwt}
+async function api(method,body){const jwt=await token();const r=await fetch("/api/admin_api",{method,headers:{"Authorization":"Bearer "+jwt,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||"Request failed");return d}
+function showPanel(d){$("login").classList.add("hidden");$("panel").classList.remove("hidden");$("ownerName").textContent=d.owner?.name||"Owner";render(d)}
+function cell(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(d){$("sUsers").textContent=d.stats.users;$("sActive").textContent=d.stats.active_users;$("sKeys").textContent=d.stats.keys;$("sKeysActive").textContent=d.stats.active_keys;
+$("usersBody").innerHTML=d.users.map(u=>'<tr><td>'+cell(u.username)+'</td><td>'+cell(u.email)+'</td><td>'+cell(u.role)+'</td><td><span class="pill">'+(u.is_banned?'Suspended':'Active')+'</span></td><td>'+(u.role==="owner"?'Protected':'<button class="secondary" data-user="'+cell(u.user_id)+'" data-ban="'+(!u.is_banned)+'">'+(u.is_banned?'RESTORE':'SUSPEND')+'</button>')+'</td></tr>').join("")||'<tr><td colspan="5">No users yet.</td></tr>';
+$("keysBody").innerHTML=d.keys.map(k=>'<tr><td>'+cell(k.key_code)+'</td><td>'+cell(k.key_type)+'</td><td>'+cell(k.asigned_to||'—')+'</td><td>'+cell(k.expires_at||'Never')+'</td><td>'+ (k.is_active?'Active':'Revoked')+'</td><td><button class="secondary" data-key="'+cell(k.$id)+'" data-active="'+(!k.is_active)+'">'+(k.is_active?'REVOKE':'ENABLE')+'</button></td></tr>').join("")||'<tr><td colspan="6">No keys created.</td></tr>';
+$("newsBody").innerHTML=d.announcements.map(n=>'<tr><td>'+cell(n.title)+'</td><td>'+cell(n.message)+'</td><td>'+(n.is_active?'Published':'Hidden')+'</td><td><button class="secondary" data-news="'+cell(n.$id)+'" data-active="'+(!n.is_active)+'">'+(n.is_active?'HIDE':'PUBLISH')+'</button></td></tr>').join("")||'<tr><td colspan="4">No announcements.</td></tr>';
+$("logsBody").innerHTML=d.logs.slice().reverse().map(l=>'<tr><td>'+cell(l.action)+'</td><td>'+cell(l.performed_by)+'</td><td>'+cell(l.details)+'</td><td>'+cell(l.created_at)+'</td></tr>').join("")||'<tr><td colspan="4">No activity yet.</td></tr>'}
+async function refresh(){const d=await api("GET");showPanel(d)}
+async function runAction(body){try{msg("actionMsg","Working...");await api("POST",body);await refresh();msg("actionMsg","Saved successfully.",true)}catch(e){msg("actionMsg",e.message)}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;busy=true;$("loginBtn").disabled=true;msg("loginMsg","Signing in...");try{try{const u=await account.get();if(u.email.toLowerCase()!==$("email").value.trim().toLowerCase())await account.deleteSession("current")}catch(_){}try{await account.get()}catch(_){await account.createEmailPasswordSession($("email").value.trim(),$("password").value)}await refresh()}catch(e){msg("loginMsg",e.message)}finally{busy=false;$("loginBtn").disabled=false}});
+$("logout").onclick=async()=>{try{await account.deleteSession("current")}catch(_){}location.replace("./index.html")};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("usersBody").onclick=e=>{const b=e.target.closest("button[data-user]");if(b)runAction({action:"set_user_ban",user_id:b.dataset.user,banned:b.dataset.ban==="true"})};
+$("keysBody").onclick=e=>{const b=e.target.closest("button[data-key]");if(b)runAction({action:"set_key_status",key_id:b.dataset.key,active:b.dataset.active==="true"})};
+$("newsBody").onclick=e=>{const b=e.target.closest("button[data-news]");if(b)runAction({action:"set_announcement_status",announcement_id:b.dataset.news,active:b.dataset.active==="true"})};
+$("keyForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("POST",{action:"create_key",key_type:$("keyType").value,assigned_to:$("assigned").value.trim()});msg("newKey","New key: "+d.key.key_code,true);$("assigned").value="";await refresh()}catch(e){msg("newKey",e.message)}};
+$("newsForm").onsubmit=async e=>{e.preventDefault();try{await api("POST",{action:"broadcast",title:$("newsTitle").value.trim(),message:$("newsMessage").value.trim()});$("newsForm").reset();msg("newsMsg","Announcement published.",true);await refresh()}catch(e){msg("newsMsg",e.message)}};
+(async()=>{try{await account.get();await refresh()}catch(e){$("login").classList.remove("hidden");msg("loginMsg","Sign in with your Owner account.")}})();
+</script></body></html>
