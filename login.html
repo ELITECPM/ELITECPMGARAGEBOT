@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ELITE CPM GARAGE | Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 25px;
+  background: linear-gradient(145deg,#171114,#0d0d0d);
+  border: 1px solid #a7192d;
+  border-radius: 18px;
+  box-shadow: 0 0 30px #ff263f25;
+}
+
+.logo {
+  text-align: center;
+  color: #ff263f;
+  font-size: 25px;
+  font-weight: 900;
+  text-shadow: 0 0 15px #ff263f70;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 10px 0 25px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #54111f;
+  border-radius: 8px;
+  background: #171114;
+  color: white;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #c91835;
+  border-color: #ff263f;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #54111f;
+  background: #080808;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ff263f;
+}
+
+.submit {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #c91835;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #ff263f;
+}
+
+#message {
+  margin-top: 16px;
+  text-align: center;
+  color: #ff5267;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="logo">ELITE CPM GARAGE</div>
+  <div class="subtitle">SECURE USER ACCESS</div>
+
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button"
+      onclick="showLogin()">LOGIN</button>
+    <button id="registerTab" type="button"
+      onclick="showRegister()">REGISTER</button>
+  </div>
+
+  <form id="authForm">
+
+    <input
+      id="name"
+      type="text"
+      placeholder="Your username"
+      maxlength="100"
+      autocomplete="username"
+      style="display:none"
+    >
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Email address"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Password (minimum 8 characters)"
+      minlength="8"
+      autocomplete="current-password"
+      required
+    >
+
+    <button class="submit" id="submitButton" type="submit">
+      LOGIN
+    </button>
+
+  </form>
+
+  <div id="message" role="status"></div>
+
+  <a class="back" href="./index.html">← BACK TO HOME</a>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+<script src="./appwrite.js"></script>
+
+<script>
+let mode = "login";
+
+const form = document.getElementById("authForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+function showLogin() {
+  mode = "login";
+  nameInput.style.display = "none";
+  nameInput.required = false;
+  passwordInput.autocomplete = "current-password";
+  submitButton.textContent = "LOGIN";
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("registerTab").classList.remove("active");
+  message.textContent = "";
+}
+
+function showRegister() {
+  mode = "register";
+  nameInput.style.display = "block";
+  nameInput.required = true;
+  passwordInput.autocomplete = "new-password";
+  submitButton.textContent = "CREATE ACCOUNT";
+  document.getElementById("registerTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+  message.textContent = "";
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  submitButton.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    if (mode === "register") {
+      await account.create(
+        Appwrite.ID.unique(),
+        emailInput.value.trim(),
+        passwordInput.value,
+        nameInput.value.trim()
+      );
+
+      await account.createEmailPasswordSession(
+        emailInput.value.trim(),
+        passwordInput.value
+      );
+
+    } else {
+      await account.createEmailPasswordSession(
+        emailInput.value.trim(),
+        passwordInput.value
+      );
+    }
+
+    message.textContent = "Login successful. Opening dashboard...";
+    window.location.href = "./dashboard.html";
+
+  } catch (error) {
+    message.textContent = error.message || "Authentication failed.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
