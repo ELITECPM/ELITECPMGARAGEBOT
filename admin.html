@@ -4,58 +4,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITE CPM | Admin Panel</title>
+<meta name="theme-color" content="#080808">
+<title>ELITE CPM | Owner Admin Panel</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px;background:#080808;color:white;font-family:Arial}
-header{text-align:center;padding:20px;color:#ff263f}
-h1{font-size:25px}
-.subtitle{color:#aaa}
-.card{background:#171114;border:1px solid #701526;border-radius:12px;padding:18px;margin:12px 0}
-.card h3{color:#ff4058;margin-top:0}
-.card p{color:#aaa;font-size:14px}
-.status{color:#ff5267}
-a{color:#ff5267}
-.back{text-align:center;margin:25px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 1px solid #54111f;
+}
+
+h1 {
+  font-size: 27px;
+  color: #ff263f;
+  text-shadow: 0 0 15px #ff263f70;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-top: 10px;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: #171114;
+  border: 1px solid #701526;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: 0 0 15px #ff263f10;
+}
+
+.card h3 {
+  color: #ff4058;
+  margin-top: 0;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.status {
+  color: #ff5267;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #080808;
+  color: white;
+  border: 1px solid #54111f;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #c91835;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff263f;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.hidden { display: none; }
+
+.message {
+  color: #ff5267;
+  font-size: 13px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  text-align: center;
+  margin: 25px;
+}
+
+.back a {
+  color: #ff5267;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 11px;
+  padding: 20px;
+}
 </style>
 </head>
+
 <body>
+
+<div class="container">
+
 <header>
-<h1>ELITE CPM GARAGE</h1>
-<div class="subtitle">OWNER ADMIN PANEL</div>
+  <h1>ELITE CPM GARAGE</h1>
+  <div class="subtitle">OWNER ADMIN PANEL</div>
 </header>
 
-<div class="card">
-<h3>Dashboard Statistics</h3>
-<p>Users: Backend connection pending</p>
-<p>Active Keys: Backend connection pending</p>
+<!-- Admin login screen -->
+<section id="adminLogin" class="card">
+  <h3>ADMIN AUTHENTICATION</h3>
+  <p>Sign in with your website account. Only an account authorized by the backend as an administrator should be allowed.</p>
+
+  <input id="adminEmail" type="email"
+    placeholder="Admin email" autocomplete="username">
+
+  <input id="adminPassword" type="password"
+    placeholder="Password" autocomplete="current-password">
+
+  <button id="adminLoginButton" type="button"
+    onclick="adminLogin()">ADMIN LOGIN</button>
+
+  <div id="loginMessage" class="message"></div>
+</section>
+
+<!-- Admin dashboard -->
+<section id="adminDashboard" class="hidden">
+
+  <div class="card">
+    <h3>Dashboard Statistics</h3>
+    <p>Users: <span id="usersCount">Not loaded</span></p>
+    <p>Active Keys: <span id="keysCount">Not loaded</span></p>
+    <p class="status">Admin session active — authorization must be verified by the backend.</p>
+  </div>
+
+  <div class="card">
+    <h3>User Management</h3>
+    <p>View and manage registered website users.</p>
+    <p>Backend integration required.</p>
+  </div>
+
+  <div class="card">
+    <h3>Access Keys</h3>
+    <p>Create and manage time-limited website access keys.</p>
+    <p>Backend integration required.</p>
+  </div>
+
+  <div class="card">
+    <h3>Broadcast News</h3>
+    <p>Prepare announcements for registered website users.</p>
+    <p>Backend integration required.</p>
+  </div>
+
+  <div class="card">
+    <h3>Activity Logs</h3>
+    <p>Review administrative actions and system activity.</p>
+    <p>Backend integration required.</p>
+  </div>
+
+  <div class="card">
+    <h3>System Status</h3>
+    <p id="systemStatus" class="status">Checking connection...</p>
+  </div>
+
+  <button type="button" onclick="adminLogout()">ADMIN LOGOUT</button>
+
+</section>
+
+<div class="back">
+  <a href="./index.html">← Back to Home</a>
 </div>
 
-<div class="card">
-<h3>User Management</h3>
-<p>View and manage registered users after secure authentication is configured.</p>
+<footer>
+  © 2026 ELITE CPM GARAGE. All Rights Reserved.
+</footer>
+
 </div>
 
-<div class="card">
-<h3>Access Keys</h3>
-<p>Create and manage time-limited access keys through the backend.</p>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+<script src="./appwrite.js"></script>
 
-<div class="card">
-<h3>Broadcast News</h3>
-<p>Send announcements to registered website users.</p>
-</div>
+<script>
+async function verifyAdmin() {
+  try {
+    const user = await account.get();
 
-<div class="card">
-<h3>Activity Logs</h3>
-<p>Review administrative actions and system activity.</p>
-</div>
+    // A signed-in user is NOT automatically an administrator.
+    // Do not display the admin dashboard until a server-side
+    // admin-role verification endpoint has been implemented.
+    document.getElementById("adminLogin").classList.remove("hidden");
+    document.getElementById("adminDashboard").classList.add("hidden");
 
-<div class="card">
-<h3>System Status</h3>
-<p class="status">Backend connection pending</p>
-</div>
+    document.getElementById("loginMessage").textContent =
+      "Signed in as " + user.email +
+      ". Admin authorization is not configured yet.";
 
-<div class="back"><a href="index.html">← Back to Home</a></div>
+  } catch (error) {
+    document.getElementById("adminLogin").classList.remove("hidden");
+    document.getElementById("adminDashboard").classList.add("hidden");
+  }
+}
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const button = document.getElementById("adminLoginButton");
+
+  if (!email || !password) {
+    document.getElementById("loginMessage").textContent =
+      "Enter your email and password.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+    await account.createEmailPasswordSession({ email, password });
+
+    document.getElementById("loginMessage").textContent =
+      "Login successful. Checking administrator permissions...";
+
+    await verifyAdmin();
+
+  } catch (error) {
+    document.getElementById("loginMessage").textContent =
+      error.message || "Admin login failed.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ADMIN LOGIN";
+  }
+}
+
+async function adminLogout() {
+  try {
+    await account.deleteSession({ sessionId: "current" });
+    window.location.replace("./index.html");
+  } catch (error) {
+    document.getElementById("systemStatus").textContent =
+      error.message || "Logout failed.";
+  }
+}
+
+verifyAdmin();
+</script>
+
 </body>
 </html>
