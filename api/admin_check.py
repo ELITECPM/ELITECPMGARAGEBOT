@@ -17,17 +17,13 @@ def send_json(handler, status, data):
     handler.send_header("Content-Type", "application/json")
     handler.send_header("Cache-Control", "no-store")
     handler.end_headers()
-
-    handler.wfile.write(
-        json.dumps(data).encode("utf-8")
-    )
+    handler.wfile.write(json.dumps(data).encode("utf-8"))
 
 
 class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            # Check authorization header.
             auth = self.headers.get("Authorization", "")
 
             if not auth.startswith("Bearer "):
@@ -44,12 +40,11 @@ class handler(BaseHTTPRequestHandler):
                     "message": "Invalid session."
                 })
 
-            # Load environment variables.
             endpoint = os.environ["APPWRITE_ENDPOINT"]
             project_id = os.environ["APPWRITE_PROJECT_ID"]
             api_key = os.environ["APPWRITE_API_KEY"]
 
-            # Verify the signed-in user.
+            # Verify logged-in user
             user_client = Client()
             user_client.set_endpoint(endpoint)
             user_client.set_project(project_id)
@@ -58,9 +53,11 @@ class handler(BaseHTTPRequestHandler):
             account = Account(user_client)
             user = account.get()
 
-            user_id = user["$id"]
+            # Correct User object access
+            user_id = user.get_id()
+            user_name = user.get_name()
 
-            # Connect to Appwrite using server API key.
+            # Connect with server API key
             admin_client = Client()
             admin_client.set_endpoint(endpoint)
             admin_client.set_project(project_id)
@@ -68,7 +65,7 @@ class handler(BaseHTTPRequestHandler):
 
             tables = TablesDB(admin_client)
 
-            # Find the user's role record.
+            # Find user role
             result = tables.list_rows(
                 database_id=DATABASE_ID,
                 table_id=USERS_TABLE_ID,
@@ -88,33 +85,27 @@ class handler(BaseHTTPRequestHandler):
 
             record = rows[0]
 
-            # Check banned status.
             if record.get("is_banned") is True:
                 return send_json(self, 403, {
                     "success": False,
                     "message": "This account is banned."
                 })
 
-            # Check owner role.
             if record.get("role") != "owner":
                 return send_json(self, 403, {
                     "success": False,
                     "message": "Owner access required."
                 })
 
-            # Successful authorization.
             return send_json(self, 200, {
                 "success": True,
                 "role": "owner",
-                "name": user.get("name", "Owner")
+                "name": user_name or "Owner"
             })
 
         except Exception as error:
-
-            # Detailed error goes only to server logs.
             print("ADMIN_CHECK_ERROR:", repr(error))
 
-            # Do not expose secrets or internal details to the browser.
             return send_json(self, 500, {
                 "success": False,
                 "message": "Server verification failed. Check Vercel logs."
