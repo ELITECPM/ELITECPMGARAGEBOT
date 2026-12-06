@@ -15,7 +15,6 @@
   --bright: #ff263f;
   --border: #54111f;
   --text: #fff;
-  --muted: #999;
   --success: #36d98a;
 }
 
@@ -225,14 +224,15 @@ footer {
 
     <div class="field">
       <input id="loginEmail" type="email"
-        placeholder="Email address" autocomplete="username"
-        maxlength="254">
+        placeholder="Email address"
+        autocomplete="username" maxlength="254">
     </div>
 
     <div class="field">
       <input id="loginPassword" class="password-input"
         type="password" placeholder="Password"
         autocomplete="current-password">
+
       <button class="toggle-password" type="button"
         onclick="togglePassword('loginPassword',this)">SHOW</button>
     </div>
@@ -260,8 +260,10 @@ footer {
 
     <div class="field">
       <input id="registerPassword" class="password-input"
-        type="password" placeholder="Password (minimum 8 characters)"
+        type="password"
+        placeholder="Password (minimum 8 characters)"
         autocomplete="new-password">
+
       <button class="toggle-password" type="button"
         onclick="togglePassword('registerPassword',this)">SHOW</button>
     </div>
@@ -270,6 +272,7 @@ footer {
       <input id="confirmPassword" class="password-input"
         type="password" placeholder="Confirm password"
         autocomplete="new-password">
+
       <button class="toggle-password" type="button"
         onclick="togglePassword('confirmPassword',this)">SHOW</button>
     </div>
@@ -284,8 +287,8 @@ footer {
     </div>
   </section>
 
-  <div class="message" id="message" role="status"
-    aria-live="polite"></div>
+  <div class="message" id="message"
+    role="status" aria-live="polite"></div>
 
   <footer>
     © 2026 ELITE CPM GARAGE<br>
@@ -330,24 +333,8 @@ function togglePassword(id, button) {
   button.textContent = visible ? "HIDE" : "SHOW";
 }
 
-function isNoSessionError(error) {
-  return error?.code === 401 ||
-         error?.type === "user_unauthenticated";
-}
-
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-async function clearCurrentSession() {
-  try {
-    await account.get();
-    await account.deleteSession({sessionId: "current"});
-  } catch (error) {
-    if (!isNoSessionError(error)) {
-      throw error;
-    }
-  }
 }
 
 function setLoading(button, loading, text) {
@@ -370,25 +357,26 @@ async function loginUser() {
     return;
   }
 
+  if (typeof account === "undefined") {
+    showMessage("Appwrite is not initialized. Check appwrite.js.");
+    return;
+  }
+
   setLoading(button, true, "PLEASE WAIT...");
   showMessage("");
 
   try {
-    if (typeof account === "undefined") {
-      throw new Error("Appwrite account is not initialized. Check appwrite.js.");
-    }
-
-    await clearCurrentSession();
-
     await account.createEmailPasswordSession({
       email: email,
       password: password
     });
 
     showMessage("Login successful. Opening dashboard...", true);
+
     window.location.replace("./dashboard.html");
 
   } catch (error) {
+    console.error("LOGIN ERROR:", error);
     showMessage(error.message || "Login failed. Please try again.");
     setLoading(button, false, "LOGIN TO ACCOUNT");
   }
@@ -421,17 +409,16 @@ async function registerUser() {
     return;
   }
 
+  if (typeof account === "undefined" ||
+      typeof Appwrite === "undefined") {
+    showMessage("Appwrite is not initialized. Check appwrite.js.");
+    return;
+  }
+
   setLoading(button, true, "CREATING ACCOUNT...");
   showMessage("");
 
   try {
-    if (typeof account === "undefined" ||
-        typeof Appwrite === "undefined") {
-      throw new Error("Appwrite is not initialized. Check appwrite.js.");
-    }
-
-    await clearCurrentSession();
-
     await account.create({
       userId: Appwrite.ID.unique(),
       email: email,
@@ -445,9 +432,11 @@ async function registerUser() {
     });
 
     showMessage("Account created. Opening dashboard...", true);
+
     window.location.replace("./dashboard.html");
 
   } catch (error) {
+    console.error("REGISTER ERROR:", error);
     showMessage(error.message || "Registration failed. Please try again.");
     setLoading(button, false, "CREATE ACCOUNT");
   }
