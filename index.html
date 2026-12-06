@@ -2,58 +2,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELITECPMGARAGEbot</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-    .container {
-      width: 100%;
-      max-width: 500px;
-      text-align: center;
-      padding: 35px 22px;
-      background: #121212;
-      border: 1px solid #a7192d;
-      border-radius: 18px;
-      box-shadow: 0 0 25px #a7192d44;
-    }
-    h1 { color: #ff263f; font-size: 30px; }
-    p { color: #aaa; line-height: 1.6; }
-    .button {
-      display: block;
-      margin-top: 15px;
-      padding: 15px;
-      border-radius: 9px;
-      background: #d71935;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .button.secondary {
-      background: #1c1c1c;
-      border: 1px solid #d71935;
-    }
-    footer { margin-top: 25px; color: #666; font-size: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ELITECPMGARAGEbot | Official Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 40px 25px;
+  background: linear-gradient(145deg,#171114,#0d0d0d);
+  border: 1px solid #a7192d;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #ff263f25;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ff263f;
+  text-shadow: 0 0 15px #ff263f70;
+  margin-bottom: 12px;
+}
+
+.tagline {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.line {
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#ff263f,transparent);
+  margin: 20px 0;
+}
+
+.welcome {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.button {
+  display: block;
+  margin-top: 15px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #c91835;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #ff263f;
+  box-shadow: 0 0 18px #ff263f55;
+}
+
+.button.secondary {
+  background: #171114;
+  border: 1px solid #d71935;
+}
+
+.button.secondary:hover {
+  background: #291017;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 8px 15px;
+  border: 1px solid #54111f;
+  border-radius: 30px;
+  color: #ff5267;
+  font-size: 12px;
+}
+
+footer {
+  margin-top: 30px;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media(max-width:480px) {
+  .container { padding: 32px 18px; }
+  .logo { font-size: 25px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <h1>ELITE CPM GARAGE</h1>
-    <p>Welcome to ELITECPMGARAGEbot</p>
-    <p>Your CPM tools dashboard is coming soon.</p>
-    <a class="button" href="dashboard.html">USER DASHBOARD</a>
-    <a class="button secondary" href="admin.html">ADMIN PANEL</a>
-    <footer>© 2026 ELITE CPM GARAGE</footer>
-  </main>
+
+<main class="container">
+
+  <div class="logo">ELITE CPM GARAGE</div>
+  <div class="tagline">ELITECPMGARAGEbot</div>
+
+  <div class="line"></div>
+
+  <h2 class="welcome">WELCOME TO ELITE</h2>
+
+  <p class="description">
+    Your CPM tools platform.
+    Access your user dashboard and account services
+    from one place.
+  </p>
+
+  <a class="button" href="./DASHBOARD.html">
+    USER DASHBOARD
+  </a>
+
+  <a class="button secondary" href="./admin.html">
+    ADMIN PANEL
+  </a>
+
+  <div class="status">● ELITE PLATFORM</div>
+
+  <footer>
+    © 2026 ELITE CPM GARAGE<br>
+    All Rights Reserved.
+  </footer>
+
+</main>
+
 </body>
 </html>
