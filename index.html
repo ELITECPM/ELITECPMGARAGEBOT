@@ -142,7 +142,6 @@ footer {
 </head>
 
 <body>
-
 <main class="container">
 
   <div class="logo">ELITE CPM GARAGE</div>
@@ -162,7 +161,7 @@ footer {
     <h2>WELCOME BACK</h2>
 
     <input id="loginEmail" type="email"
-      placeholder="Email address" autocomplete="email">
+      placeholder="Email address" autocomplete="username">
 
     <input id="loginPassword" type="password"
       placeholder="Password" autocomplete="current-password">
@@ -221,6 +220,22 @@ function showRegister() {
   showMessage("");
 }
 
+function isNoSessionError(error) {
+  return error?.code === 401 ||
+         error?.type === "user_unauthenticated";
+}
+
+async function clearCurrentSession() {
+  try {
+    await account.get();
+    await account.deleteSession("current");
+  } catch (error) {
+    if (!isNoSessionError(error)) {
+      throw error;
+    }
+  }
+}
+
 async function loginUser() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
@@ -233,18 +248,19 @@ async function loginUser() {
 
   button.disabled = true;
   button.textContent = "PLEASE WAIT...";
+  showMessage("");
 
   try {
-    let current = null;
-    try { current = await account.get(); }
-    catch (error) { if (error?.code !== 401 && error?.type !== "user_unauthenticated") throw error; }
-    if (current && current.email.toLowerCase() === email.toLowerCase()) {
-      window.location.href = "./dashboard.html";
-      return;
-    }
-    if (current) await account.deleteSession({sessionId:"current"});
-    await account.createEmailPasswordSession(email, password);
-    window.location.href = "./dashboard.html";
+    // Always clear the previous account before signing in.
+    await clearCurrentSession();
+
+    await account.createEmailPasswordSession({
+      email: email,
+      password: password
+    });
+
+    window.location.replace("./dashboard.html");
+
   } catch (error) {
     showMessage(error.message || "Login failed.");
     button.disabled = false;
@@ -270,14 +286,25 @@ async function registerUser() {
 
   button.disabled = true;
   button.textContent = "CREATING ACCOUNT...";
+  showMessage("");
 
   try {
-    try { await account.get(); await account.deleteSession({sessionId:"current"}); }
-    catch (error) { if (error?.code !== 401 && error?.type !== "user_unauthenticated") throw error; }
+    // Remove any previously signed-in account.
+    await clearCurrentSession();
 
-    await account.create(Appwrite.ID.unique(), email, password, name);
-    await account.createEmailPasswordSession(email, password);
-    window.location.href = "./dashboard.html";
+    await account.create({
+      userId: Appwrite.ID.unique(),
+      email: email,
+      password: password,
+      name: name
+    });
+
+    await account.createEmailPasswordSession({
+      email: email,
+      password: password
+    });
+
+    window.location.replace("./dashboard.html");
 
   } catch (error) {
     showMessage(error.message || "Registration failed.");
