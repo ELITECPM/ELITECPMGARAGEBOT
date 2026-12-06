@@ -115,6 +115,11 @@ input:focus {
   background: #ff263f;
 }
 
+.action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .message {
   margin-top: 15px;
   font-size: 13px;
@@ -230,7 +235,7 @@ async function loginUser() {
   button.textContent = "PLEASE WAIT...";
 
   try {
-    await account.createEmailPasswordSession({ email, password });
+    await account.createEmailPasswordSession(email, password);
     window.location.href = "./dashboard.html";
   } catch (error) {
     showMessage(error.message || "Login failed.");
@@ -259,15 +264,17 @@ async function registerUser() {
   button.textContent = "CREATING ACCOUNT...";
 
   try {
-    await account.create({
-      userId: Appwrite.ID.unique(),
+    await account.create(
+      Appwrite.ID.unique(),
       email,
       password,
       name
-    });
+    );
 
-    await account.createEmailPasswordSession({ email, password });
+    await account.createEmailPasswordSession(email, password);
+
     window.location.href = "./dashboard.html";
+
   } catch (error) {
     showMessage(error.message || "Registration failed.");
     button.disabled = false;
