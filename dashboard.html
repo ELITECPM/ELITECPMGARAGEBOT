@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,6 +67,14 @@ header {
   font-size: 14px;
 }
 
+.user-info {
+  margin-top: 15px;
+  color: #ff8090;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
 .section-title {
   color: #ff4058;
   font-size: 17px;
@@ -125,16 +134,35 @@ header {
   color: #ff4058;
 }
 
-.back {
+.back, .logout {
   display: block;
-  margin: 28px auto;
+  width: 100%;
+  margin: 15px auto;
   text-align: center;
   text-decoration: none;
   color: white;
   background: #c91835;
   padding: 14px;
+  border: none;
   border-radius: 9px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.back:hover, .logout:hover {
+  background: #ff263f;
+}
+
+.logout {
+  background: #171114;
+  border: 1px solid #a7192d;
+}
+
+.message {
+  text-align: center;
+  color: #ff5267;
+  margin-top: 20px;
+  font-size: 13px;
 }
 
 footer {
@@ -154,6 +182,7 @@ footer {
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -165,9 +194,12 @@ footer {
   <h2>WELCOME TO ELITE</h2>
   <p>
     Welcome to ELITECPMGARAGEbot.
-    Your CPM tools dashboard is ready for secure account
-    integration.
+    Your personal CPM tools dashboard.
   </p>
+
+  <div class="user-info" id="userInfo">
+    Checking your login session...
+  </div>
 </section>
 
 <h2 class="section-title">ACCOUNT TOOLS</h2>
@@ -177,13 +209,13 @@ footer {
   <div class="item">
     <span class="number">01</span>
     <h3>Account Information</h3>
-    <p>Account details</p>
+    <p>Website account details</p>
   </div>
 
   <div class="item">
     <span class="number">02</span>
     <h3>Session Status</h3>
-    <p>Connection information</p>
+    <p id="sessionStatus">Checking session...</p>
   </div>
 
   <div class="item">
@@ -207,12 +239,59 @@ footer {
   game password or access credentials with anyone.
 </div>
 
-<a class="back" href="index.html">← BACK TO HOME</a>
+<button class="logout" id="logoutButton" type="button"
+  onclick="logoutUser()">LOGOUT</button>
+
+<a class="back" href="./index.html">← BACK TO HOME</a>
+
+<div class="message" id="message"></div>
 
 <footer>
   © 2026 ELITE CPM GARAGE. All Rights Reserved.
 </footer>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+<script src="./appwrite.js"></script>
+
+<script>
+async function checkSession() {
+  try {
+    const user = await account.get();
+
+    document.getElementById("userInfo").textContent =
+      "Name: " + (user.name || "User") +
+      " | Email: " + user.email;
+
+    document.getElementById("sessionStatus").textContent =
+      "● Connected";
+
+  } catch (error) {
+    window.location.replace("./index.html");
+  }
+}
+
+async function logoutUser() {
+  const button = document.getElementById("logoutButton");
+
+  button.disabled = true;
+  button.textContent = "LOGGING OUT...";
+
+  try {
+    await account.deleteSession({ sessionId: "current" });
+    window.location.replace("./index.html");
+  } catch (error) {
+    document.getElementById("message").textContent =
+      error.message || "Unable to logout. Please try again.";
+
+    button.disabled = false;
+    button.textContent = "LOGOUT";
+  }
+}
+
+checkSession();
+</script>
+
 </body>
 </html>
