@@ -18,10 +18,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-.container {
-  max-width: 900px;
-  margin: auto;
-}
+.container { max-width: 900px; margin: auto; }
 
 header {
   text-align: center;
@@ -94,10 +91,7 @@ button:disabled { opacity: .6; cursor: wait; }
   overflow-wrap: anywhere;
 }
 
-.back {
-  text-align: center;
-  margin: 25px;
-}
+.back { text-align: center; margin: 25px; }
 
 .back a {
   color: #ff5267;
@@ -125,17 +119,17 @@ footer {
   <h3>OWNER AUTHENTICATION</h3>
   <p>Sign in using your separate Owner account.</p>
 
-  <input id="adminEmail" type="email"
-         placeholder="Owner email" autocomplete="username">
+  <form id="loginForm">
+    <input id="adminEmail" type="email"
+      placeholder="Owner email" autocomplete="username" required>
 
-  <input id="adminPassword" type="password"
-         placeholder="Password" autocomplete="current-password">
+    <input id="adminPassword" type="password"
+      placeholder="Password" autocomplete="current-password" required>
 
-  <button id="loginButton" type="button">ADMIN LOGIN</button>
+    <button id="loginButton" type="submit">ADMIN LOGIN</button>
+  </form>
 
-  <div id="loginMessage" class="message">
-    Loading authentication...
-  </div>
+  <div id="loginMessage" class="message">Loading authentication...</div>
 </section>
 
 <section id="adminDashboard" class="hidden">
@@ -200,8 +194,10 @@ footer {
   const dashboard = document.getElementById("adminDashboard");
   const message = document.getElementById("loginMessage");
   const loginButton = document.getElementById("loginButton");
+  const loginForm = document.getElementById("loginForm");
 
   let account = null;
+  let checking = false;
 
   function showLogin(text) {
     login.classList.remove("hidden");
@@ -221,10 +217,11 @@ footer {
   }
 
   async function verifyOwner() {
+    if (checking) return;
+    checking = true;
+
     try {
-      if (!account) {
-        throw new Error("Appwrite is not loaded.");
-      }
+      if (!account) throw new Error("Appwrite is not loaded.");
 
       await account.get();
 
@@ -251,10 +248,14 @@ footer {
 
     } catch (error) {
       showLogin(error.message || "Owner verification failed.");
+    } finally {
+      checking = false;
     }
   }
 
-  async function adminLogin() {
+  async function adminLogin(event) {
+    event.preventDefault();
+
     const email = document.getElementById("adminEmail").value.trim();
     const password = document.getElementById("adminPassword").value;
 
@@ -272,6 +273,26 @@ footer {
     loginButton.textContent = "PLEASE WAIT...";
 
     try {
+      // Check whether a session is already active.
+      try {
+        await account.get();
+
+        // Reuse an existing session if it belongs to this email.
+        const currentUser = await account.get();
+
+        if (currentUser.email.toLowerCase() === email.toLowerCase()) {
+          showLogin("Existing session found. Checking Owner permissions...");
+          await verifyOwner();
+          return;
+        }
+
+        // Different account: clear the existing session first.
+        await account.deleteSession("current");
+
+      } catch (sessionError) {
+        // No active session. Continue with login.
+      }
+
       await account.createEmailPasswordSession(email, password);
 
       showLogin("Login successful. Checking Owner permissions...");
@@ -279,7 +300,6 @@ footer {
 
     } catch (error) {
       showLogin(error.message || "Login failed.");
-
     } finally {
       loginButton.disabled = false;
       loginButton.textContent = "ADMIN LOGIN";
@@ -300,18 +320,14 @@ footer {
     }
   }
 
-  loginButton.addEventListener("click", adminLogin);
+  loginForm.addEventListener("submit", adminLogin);
 
   document.getElementById("logoutButton")
     .addEventListener("click", adminLogout);
 
-  showLogin("Loading Appwrite...");
+  async function initializeAppwrite() {
+    showLogin("Loading Appwrite...");
 
-  const script = document.createElement("script");
-
-  script.src = "https://cdn.jsdelivr.net/npm/appwrite@17.0.0";
-
-  script.onload = function () {
     try {
       const client = new Appwrite.Client();
 
@@ -321,12 +337,23 @@ footer {
 
       account = new Appwrite.Account(client);
 
-      verifyOwner();
+      // Automatically check an existing session.
+      try {
+        await account.get();
+        await verifyOwner();
+      } catch (error) {
+        showLogin("Please sign in with your Owner account.");
+      }
 
     } catch (error) {
       showLogin("Appwrite error: " + error.message);
     }
-  };
+  }
+
+  const script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/npm/appwrite@17.0.0";
+
+  script.onload = initializeAppwrite;
 
   script.onerror = function () {
     showLogin("Appwrite SDK could not load. Check your internet.");
