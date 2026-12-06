@@ -366,10 +366,7 @@ async function loginUser() {
   showMessage("");
 
   try {
-    await account.createEmailPasswordSession({
-      email: email,
-      password: password
-    });
+  await account.createEmailPasswordSession(email, password);
 
     showMessage("Login successful. Opening dashboard...", true);
 
@@ -422,17 +419,14 @@ async function registerUser() {
     await account.create({
       userId: Appwrite.ID.unique(),
       email: email,
-      password: password,
-      name: name
-    });
-
-    await account.createEmailPasswordSession({
-      email: email,
+     await account.create(
+  Appwrite.ID.unique(),
+  email,
+  password,
+  name
+);
       password: password
-    });
-
-    showMessage("Account created. Opening dashboard...", true);
-
+   await account.createEmailPasswordSession(email, password);
     window.location.replace("./dashboard.html");
 
   } catch (error) {
