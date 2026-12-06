@@ -44,7 +44,7 @@ class handler(BaseHTTPRequestHandler):
             project_id = os.environ["APPWRITE_PROJECT_ID"]
             api_key = os.environ["APPWRITE_API_KEY"]
 
-            # Verify logged-in user
+            # Verify the logged-in Appwrite user using their JWT.
             user_client = Client()
             user_client.set_endpoint(endpoint)
             user_client.set_project(project_id)
@@ -53,11 +53,11 @@ class handler(BaseHTTPRequestHandler):
             account = Account(user_client)
             user = account.get()
 
-            # Correct User object access
-            user_id = user.get_id()
-            user_name = user.get_name()
+            # Appwrite Python SDK returns a typed User model.
+            user_id = user.id
+            user_name = user.name
 
-            # Connect with server API key
+            # Use the server API key only for the private role lookup.
             admin_client = Client()
             admin_client.set_endpoint(endpoint)
             admin_client.set_project(project_id)
@@ -65,7 +65,6 @@ class handler(BaseHTTPRequestHandler):
 
             tables = TablesDB(admin_client)
 
-            # Find user role
             result = tables.list_rows(
                 database_id=DATABASE_ID,
                 table_id=USERS_TABLE_ID,
@@ -75,7 +74,8 @@ class handler(BaseHTTPRequestHandler):
                 ]
             )
 
-            rows = result.get("rows", [])
+            # Appwrite Python SDK returns a typed list model.
+            rows = result.rows
 
             if not rows:
                 return send_json(self, 403, {
@@ -83,7 +83,8 @@ class handler(BaseHTTPRequestHandler):
                     "message": "No user role record found."
                 })
 
-            record = rows[0]
+            # Row.data contains the custom table columns as a dictionary.
+            record = rows[0].data
 
             if record.get("is_banned") is True:
                 return send_json(self, 403, {
@@ -105,7 +106,6 @@ class handler(BaseHTTPRequestHandler):
 
         except Exception as error:
             print("ADMIN_CHECK_ERROR:", repr(error))
-
             return send_json(self, 500, {
                 "success": False,
                 "message": "Server verification failed. Check Vercel logs."
